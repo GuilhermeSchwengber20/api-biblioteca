@@ -44,8 +44,4 @@ export class UsuarioRepositoryMemory implements IUsuarioRepository {
         return usuario || null;
     }
 
-    async findAllByUserId(userId: string): Promise<Usuario[] | null> {
-        return null
-    }
-
 }

@@ -1,14 +1,15 @@
+import { IEmprestimoRepository } from './../repositories/IEmprestimoRepository';
+import { IUsuarioRepository } from './../repositories/IUsuarioRepository';
 import { Emprestimo } from "../entities/Emprestimo";
 import { Livro } from "../entities/Livro";
-import { Usuario } from "../entities/Usuario";
 import { IRepository } from "../repositories/IRepository";
 
 export class EmprestimoService {
 
     constructor(
         private readonly livroRepository: IRepository<Livro>,
-        private readonly emprestimoRepository: IRepository<Emprestimo>,
-        private readonly usuarioRepository: IRepository<Usuario>
+        private readonly emprestimoRepository: IEmprestimoRepository,
+        private readonly usuarioRepository: IUsuarioRepository
 
     ) {}
 
@@ -66,6 +67,13 @@ export class EmprestimoService {
         await this.usuarioRepository.save(emprestimo.usuario);
         
         return emprestimo
+    }
+
+    public async listarEmprestimosByUserId(userId: string) {
+        
+        const emprestimos = await this.emprestimoRepository.findAllByUserId(userId);
+
+        return emprestimos
     }
 
 }
