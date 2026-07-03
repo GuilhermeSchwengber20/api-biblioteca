@@ -43,6 +43,8 @@ export class EmprestimoService {
         await this.usuarioRepository.save(usuario);
 
         await this.emprestimoRepository.save(emprestimo);
+
+        return emprestimo;
     }
 
     public async devolver(emprestimoId: string) {
@@ -62,6 +64,8 @@ export class EmprestimoService {
         await this.emprestimoRepository.save(emprestimo);
         await this.livroRepository.save(emprestimo.livro);
         await this.usuarioRepository.save(emprestimo.usuario);
+        
+        return emprestimo
     }
 
 }

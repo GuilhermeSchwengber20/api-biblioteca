@@ -29,6 +29,12 @@ export class Livro {
         return this._quantidadeDisponivel > 0;
     }
 
+    public atualizarDados({autor, titulo, ISBN}: { autor: string, titulo: string, ISBN: string}) {
+        this._autor = autor;
+        this._titulo = titulo;
+        this._ISBN = ISBN;
+    }
+
     // Getters
     get id(): string {
         return this._id;
@@ -49,6 +55,4 @@ export class Livro {
     get quantidadeDisponivel(): number {
         return this._quantidadeDisponivel;
     }
-
-
 }
