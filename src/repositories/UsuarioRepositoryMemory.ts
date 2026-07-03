@@ -1,8 +1,8 @@
 import { Usuario } from "../entities/Usuario";
-import { IRepository } from "./IRepository";
+import { IUsuarioRepository } from "./IUsuarioRepository";
 
 
-export class UsuarioRepositoryMemory implements IRepository<Usuario> {
+export class UsuarioRepositoryMemory implements IUsuarioRepository {
     private usuarios: Usuario[] = [];
 
     // metodos base
@@ -37,6 +37,15 @@ export class UsuarioRepositoryMemory implements IRepository<Usuario> {
             return entity;
         }
         return null;
+    }
+
+    async findByEmail(email: string): Promise<Usuario | null> {
+        const usuario = this.usuarios.find(u => u.email === email);
+        return usuario || null;
+    }
+
+    async findAllByUserId(userId: string): Promise<Usuario[] | null> {
+        return null
     }
 
 }

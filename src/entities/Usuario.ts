@@ -30,6 +30,10 @@ export class Usuario {
         return this._quantidadeEmprestimo < this._limiteEmprestimo;
     }
 
+    public atualizarDados(nome: string, email: string) {
+        this._nome = nome;
+        this._email = email;
+    }
 
     // precisamos melhborar isso aqui ao implementar o banco de daos
     public realizouEmprestimo() {

@@ -8,7 +8,6 @@ export class EmprestimoRepositoryMemory implements IRepository<Emprestimo> {
     private emprestimos: Emprestimo[] = [];
 
     // metodos base
-
     async findAll(): Promise<Emprestimo[]> {
         return this.emprestimos;
     }
