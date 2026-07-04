@@ -38,6 +38,8 @@ export class UsuarioService {
         usuario.atualizarDados(nome, email);
 
         await this.usuarioRepository.save(usuario);
+
+        return usuario;
     }
 
     async removerUsuario(userId: string) {

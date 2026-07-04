@@ -17,7 +17,12 @@ export class UsuarioRepositoryMemory implements IUsuarioRepository {
     }
 
     async save(entity: Usuario): Promise<Usuario> {
-        this.usuarios.push(entity);
+        const existingIndex = this.usuarios.findIndex(l => l.id === entity.id);
+        if (existingIndex !== -1) {
+            this.usuarios[existingIndex] = entity;
+        } else {
+            this.usuarios.push(entity);
+        }
         return entity;
     }
 

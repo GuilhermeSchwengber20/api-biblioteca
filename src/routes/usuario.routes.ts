@@ -15,12 +15,4 @@ router.get("/usuarios", controller.findAll.bind(controller));
 
 router.get("/usuarios/:id/emprestimos", validate(findAllByUserIdEmprestimoSchema), emprestimoContoller.findAllByUser.bind(emprestimoContoller))
 
-// GET    /usuarios/:id/emprestimos
-
-
 export default router;
-// POST   /usuarios
-// GET    /usuarios
-// GET    /usuarios/:id
-// PUT    /usuarios/:id
-// DELETE /usuarios/:id

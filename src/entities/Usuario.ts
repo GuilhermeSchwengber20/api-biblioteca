@@ -46,6 +46,7 @@ export class Usuario {
 
     public toJSON() {
         return {
+            id: this._id,
             nome: this._nome,
             email: this._email
         }
