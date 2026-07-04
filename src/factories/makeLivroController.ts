@@ -1,8 +1,8 @@
-import { LivroRepositoryMemory } from "../repositories/LivroRepositoryMemory.js";
+import { livroRepository } from './../repositories/index.js';
 import { LivroService } from "../services/LivroService.js";
 import { LivroController } from "../controllers/LivroController.js";
 
-const repository = new LivroRepositoryMemory();
+const repository = livroRepository;
 
 const service = new LivroService(repository);
 

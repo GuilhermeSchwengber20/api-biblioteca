@@ -38,7 +38,6 @@ export class EmprestimoRepositoryMemory implements IRepository<Emprestimo> {
 
     async findAllByUserId(userId: string): Promise<Emprestimo[] | null> {
         const emprestimos = this.emprestimos.filter(emp => emp.usuario.id === userId)
-        console.log(emprestimos);
         return emprestimos || null
     }
 

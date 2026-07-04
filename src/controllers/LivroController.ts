@@ -37,7 +37,7 @@ export class LivroController {
 
     async findAll(req: Request, res: Response) {
         const result = await this.livroService.listarLivros();
-        res.status(204).json({message: "Livro Deletado com sucesso!"})
+        res.status(200).json(result)
     }
 
     async findById(req: Request, res: Response) {

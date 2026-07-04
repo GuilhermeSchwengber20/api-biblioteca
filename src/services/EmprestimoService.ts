@@ -4,6 +4,7 @@ import { Emprestimo } from "../entities/Emprestimo.js";
 import { Livro } from "../entities/Livro.js";
 import { IRepository } from "../repositories/IRepository.js";
 import { AppError } from '../errors/AppError.js';
+import { v4 } from 'uuid';
 
 export class EmprestimoService {
 
@@ -15,28 +16,26 @@ export class EmprestimoService {
     ) {}
 
     public async emprestar(usuarioId: string, livroId: string) {
-
         const usuario = await this.usuarioRepository.findById(usuarioId);
-
         if(!usuario) {
-            throw new Error("Usuário não existe no banco de dados!")
+            throw new AppError("Usuário não existe no banco de dados!", 404)
         }
 
         if(!usuario.possuiLimiteEmprestimo()) {
-            throw new Error(`O usuário possui ${usuario.quantidadeEmprestimo} ativos`);
+            throw new AppError(`O usuário possui ${usuario.quantidadeEmprestimo} ativos`, 400);
         }
 
         const livro = await this.livroRepository.findById(livroId);
 
         if(!livro) {
-            throw new Error("Livro não existe no nosso banco de dados!");
+            throw new AppError("Livro não existe no nosso banco de dados!", 404);
         }
 
         if(!livro.temQuantidadeDisponivel()) {
-            throw new Error("Livro sem cópia disponível para emprestimo!");
+            throw new AppError("Livro sem cópia disponível para emprestimo!", 400);
         }
 
-        const emprestimo = new Emprestimo("asdasdasd-asdasdasqweq-sda", usuario, new Date(), new Date(), "ativo", livro);
+        const emprestimo = new Emprestimo(v4(), usuario, new Date(), new Date(), "ativo", livro);
 
         livro.emprestar();
         await this.livroRepository.save(livro);

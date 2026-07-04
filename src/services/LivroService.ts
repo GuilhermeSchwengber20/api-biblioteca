@@ -22,8 +22,6 @@ export class LivroService {
 
         const livro: Livro | null = await this.livroRepository.findById(livroId);
 
-        console.log(livro);
-
         if(!livro)
             throw new AppError("Livro não encontrado no banco de dados", 404);
 
@@ -45,20 +43,16 @@ export class LivroService {
     }
 
     async listarLivros() {
-
         const livros: Livro[] = await this.livroRepository.findAll();
-
         return livros;
     }
 
     async listarLivroPorId(livroId: string) {
 
         const livro: Livro | null = await this.livroRepository.findById(livroId);
-
         if(!livro) {
             throw new AppError("Livro não encontrado!", 404)
         }
-        
         return livro;
     }
 }
