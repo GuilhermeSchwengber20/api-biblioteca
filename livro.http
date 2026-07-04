@@ -1,0 +1,12 @@
+
+
+POST http://localhost:3000/livros HTTP/1.1
+content-type: application/json
+
+{
+    "titulo": "Vinte Légasdasdauas Submarinas",
+    "autor": "Júlio Verne",
+    "quantidadeDisponivel": 3,
+    "ISBN": "NAOSEIDIZER"
+}
+

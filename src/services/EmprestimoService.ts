@@ -1,8 +1,9 @@
-import { IEmprestimoRepository } from './../repositories/IEmprestimoRepository';
-import { IUsuarioRepository } from './../repositories/IUsuarioRepository';
-import { Emprestimo } from "../entities/Emprestimo";
-import { Livro } from "../entities/Livro";
-import { IRepository } from "../repositories/IRepository";
+import { IEmprestimoRepository } from './../repositories/IEmprestimoRepository.js';
+import { IUsuarioRepository } from './../repositories/IUsuarioRepository.js';
+import { Emprestimo } from "../entities/Emprestimo.js";
+import { Livro } from "../entities/Livro.js";
+import { IRepository } from "../repositories/IRepository.js";
+import { AppError } from '../errors/AppError.js';
 
 export class EmprestimoService {
 
@@ -53,10 +54,10 @@ export class EmprestimoService {
         const emprestimo = await this.emprestimoRepository.findById(emprestimoId);
 
         if(!emprestimo)
-            throw new Error("Emprestimo não encontrado no banco de dados");
+            throw new AppError("Emprestimo não encontrado no banco de dados", 404);
 
         if(emprestimo.status === "devolvido")
-            throw new Error("A devolução desse emprestimo ja foi realizada");
+            throw new AppError("A devolução desse emprestimo ja foi realizada", 400);
 
         emprestimo.marcarComoDevolvido()
         emprestimo.livro.devolver()
@@ -66,14 +67,30 @@ export class EmprestimoService {
         await this.livroRepository.save(emprestimo.livro);
         await this.usuarioRepository.save(emprestimo.usuario);
         
-        return emprestimo
+        return emprestimo;
     }
 
     public async listarEmprestimosByUserId(userId: string) {
         
         const emprestimos = await this.emprestimoRepository.findAllByUserId(userId);
 
+        return emprestimos;
+    }
+
+    public async listarEmprestimos() {
+        const emprestimos = await this.emprestimoRepository.findAll()
+
         return emprestimos
+    }
+
+    public async buscarEmprestimoPorId(emprestimoId: string) {
+     
+        const emprestimo = await this.emprestimoRepository.findById(emprestimoId);
+
+        if(!emprestimo)
+            throw new AppError("Nenhum emprestimo encontrado!", 404)
+
+        return emprestimo;
     }
 
 }

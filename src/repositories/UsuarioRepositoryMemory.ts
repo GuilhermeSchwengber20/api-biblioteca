@@ -1,5 +1,5 @@
-import { Usuario } from "../entities/Usuario";
-import { IUsuarioRepository } from "./IUsuarioRepository";
+import { Usuario } from "../entities/Usuario.js";
+import { IUsuarioRepository } from "./IUsuarioRepository.js";
 
 
 export class UsuarioRepositoryMemory implements IUsuarioRepository {

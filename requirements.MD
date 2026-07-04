@@ -1,4 +1,4 @@
-
+Objetivo do projeto: Consolidar conhecimentos sobre OOP, typescript e API's
 
 Livro {
     _id
@@ -70,7 +70,31 @@ verifica se existe emprestimo
 verifica se ja foi devolvido ou esta ativo
 realiza devolução marcando o status como devolvido
 
-
-
-
 cada usuario pode ter 3 emprestimos ativos, entao ao emprestar adicionar essa validação tambem
+
+// Esta retornando as propriedades com _ na frente (private)
+
+ENDPOINTS
+
+Livros
+POST   /livros
+GET    /livros
+GET    /livros/:id
+PUT    /livros/:id
+DELETE /livros/:id
+
+Usuario
+POST   /usuarios
+GET    /usuarios
+GET    /usuarios/:id
+PUT    /usuarios/:id
+DELETE /usuarios/:id
+
+Emprestimo
+POST   /emprestimos
+PATCH  /emprestimos/:id/devolucao
+GET    /emprestimos
+GET    /emprestimos/:id
+GET    /usuarios/:id/emprestimos
+
+Ver esses status de quando da um erro diferente de nao encontrado 

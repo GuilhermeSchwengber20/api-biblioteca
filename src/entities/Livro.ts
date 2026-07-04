@@ -35,6 +35,16 @@ export class Livro {
         this._ISBN = ISBN;
     }
 
+    public toJSON(){
+        return {
+            id: this._id,
+            titulo: this._titulo,
+            autor: this._autor,
+            ISBN: this._ISBN,
+            quantidadeDisponivel: this._quantidadeDisponivel
+        }
+    }
+
     // Getters
     get id(): string {
         return this._id;

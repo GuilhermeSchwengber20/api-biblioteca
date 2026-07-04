@@ -1,7 +1,7 @@
 
 
-import { Emprestimo } from "../entities/Emprestimo";
-import { IRepository } from "./IRepository";
+import { Emprestimo } from "../entities/Emprestimo.js";
+import { IRepository } from "./IRepository.js";
 
 
 export class EmprestimoRepositoryMemory implements IRepository<Emprestimo> {

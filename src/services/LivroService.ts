@@ -1,31 +1,31 @@
-import { IRepository } from "../repositories/IRepository"
-import { Livro } from "../entities/Livro"
+import { IRepository } from "../repositories/IRepository.js"
+import { Livro } from "../entities/Livro.js"
+import { AppError } from "../errors/AppError.js";
+import { v4 } from 'uuid';
 
+/* Usar DTO para quando mudar pro PostgreSQL */
 export class LivroService {
     constructor(
         private readonly livroRepository: IRepository<Livro>
     ) { }
-    // Talvez aqui usar um DTO (Partial de Livro, sem o ID) - Verificar como melhorar isso aqui
+    
     async cadastrarLivro(titulo: string, autor: string, ISBN: string, quantidadeDisponivel: number){
-        // adicionar validação dos campos no controllers ou no middleware com zod ou yup,
 
-        const livro = new Livro("id-qualquer-depois-uuid", titulo, autor, ISBN, quantidadeDisponivel);
+        const livro = new Livro(v4(), titulo, autor, ISBN, quantidadeDisponivel);
 
         await this.livroRepository.save(livro);
-        
 
-        // tratar retorno no controller e a resposta HTTP
         return livro
     }
 
-
-    // Aqui tambem talvez usar um DTO (Partial de Livro, somente com os campos que podem ser alterados);
     async atualizarLivro(livroId: string, titulo: string, autor: string, ISBN: string) {
 
         const livro: Livro | null = await this.livroRepository.findById(livroId);
 
+        console.log(livro);
+
         if(!livro)
-            throw new Error("Livro não encontrado no banco de dados");
+            throw new AppError("Livro não encontrado no banco de dados", 404);
 
         livro.atualizarDados({autor, titulo, ISBN});
 
@@ -37,7 +37,7 @@ export class LivroService {
     async removerLivro(livroId: string) {
         const livro: Livro | null = await this.livroRepository.findById(livroId);
         if(!livro)
-            throw new Error("Livro não encontrado no banco de dados");
+            throw new AppError("Livro não encontrado no banco de dados", 404);
 
         await this.livroRepository.remove(livroId);
 
@@ -54,6 +54,10 @@ export class LivroService {
     async listarLivroPorId(livroId: string) {
 
         const livro: Livro | null = await this.livroRepository.findById(livroId);
+
+        if(!livro) {
+            throw new AppError("Livro não encontrado!", 404)
+        }
         
         return livro;
     }

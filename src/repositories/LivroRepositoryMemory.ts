@@ -1,5 +1,5 @@
-import { Livro } from "../entities/Livro";
-import { IRepository } from "./IRepository";
+import { Livro } from "../entities/Livro.js";
+import { IRepository } from "./IRepository.js";
 
 
 export class LivroRepositoryMemory implements IRepository<Livro> {

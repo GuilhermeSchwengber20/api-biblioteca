@@ -1,5 +1,5 @@
-import { Livro } from "../entities/Livro";
-import { Usuario } from "../entities/Usuario";
+import { Livro } from "../entities/Livro.js";
+import { Usuario } from "../entities/Usuario.js";
 
 type Status = "ativo" | "devolvido" | "atrasado";
 
@@ -27,6 +27,17 @@ export class Emprestimo {
             throw new Error("O empréstimo já foi marcado como devolvido.");
         }
         this._status = "devolvido";
+    }
+
+    public toJSON() {
+        return {
+            id: this._id,
+            usuario: this._usuario,
+            dataEmprestimo: this._dataEmprestimo,
+            dataDevolucao: this._dataDevolucao,
+            status: this._status,
+            livro: this._livro
+        }
     }
 
 

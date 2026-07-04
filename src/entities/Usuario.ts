@@ -44,6 +44,13 @@ export class Usuario {
         this._quantidadeEmprestimo--;
     }
 
+    public toJSON() {
+        return {
+            nome: this._nome,
+            email: this._email
+        }
+    }
+
     get id(): string {
         return this._id;
     }

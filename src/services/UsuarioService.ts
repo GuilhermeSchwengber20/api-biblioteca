@@ -1,41 +1,38 @@
-import { Usuario } from "../entities/Usuario";
-import { IUsuarioRepository } from "../repositories/IUsuarioRepository";
-
+import { Usuario } from "../entities/Usuario.js";
+import { AppError } from "../errors/AppError.js";
+import { IUsuarioRepository } from "../repositories/IUsuarioRepository.js";
+import { v4 } from "uuid";
 
 export class UsuarioService {
     constructor (
         private readonly usuarioRepository: IUsuarioRepository
     ) {}
 
-
     async cadastrarUsuario(nome: string, email: string) {
 
         const usuarioExiste = await this.usuarioRepository.findByEmail(email);
 
         if(usuarioExiste) {
-            throw new Error("Este email já pertence a outro usuário")
+            throw new AppError("Este email já pertence a outro usuário", 400)
         }
 
-        const usuario = new Usuario("outro-id-qualquer-porenq", nome, email);
-
-        // tambem usar DTO para nao mandar campos tipo id senha etc
+        const usuario = new Usuario(v4(), nome, email);
         await this.usuarioRepository.save(usuario);
 
-        return usuario
+        return usuario;
     }
-
 
     async atualizarUsuario(userId: string, nome: string, email: string) {
 
         const usuario: Usuario | null = await this.usuarioRepository.findById(userId);
         
         if(!usuario)
-            throw new Error("Usuário não encontrado! verifique")
+            throw new AppError("Usuário não encontrado no banco de dados", 404)
 
         const usuarioComMesmoEmail = await this.usuarioRepository.findByEmail(email);
 
         if ( usuarioComMesmoEmail && usuarioComMesmoEmail.id !== userId ) {
-            throw new Error("Email já utilizado.");
+            throw new AppError("Este email já pertence a outro usuário", 400);
         }
 
         usuario.atualizarDados(nome, email);
@@ -48,7 +45,7 @@ export class UsuarioService {
         const  usuario: Usuario | null = await this.usuarioRepository.findById(userId);
 
         if(!usuario)
-            throw new Error("Usuário não encontrado! verifique")
+            throw new AppError("Usuário não encontrado!", 404)
 
         await this.usuarioRepository.remove(userId);
 
@@ -65,7 +62,7 @@ export class UsuarioService {
         const  usuario: Usuario | null = await this.usuarioRepository.findById(userId);
 
         if(!usuario)
-            throw new Error("Usuário não encontrado! verifique")
+            throw new AppError("Usuário não encontrado!", 404)
 
         return usuario
     }
