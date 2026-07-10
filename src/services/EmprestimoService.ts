@@ -38,12 +38,12 @@ export class EmprestimoService {
         const emprestimo = new Emprestimo(v4(), usuario, new Date(), new Date(), "ativo", livro);
 
         livro.emprestar();
-        await this.livroRepository.save(livro);
+        await this.livroRepository.update(livro);
 
         usuario.realizouEmprestimo();
-        await this.usuarioRepository.save(usuario);
+        await this.usuarioRepository.update(usuario);
 
-        await this.emprestimoRepository.save(emprestimo);
+        await this.emprestimoRepository.create(emprestimo);
 
         return emprestimo;
     }
@@ -62,9 +62,9 @@ export class EmprestimoService {
         emprestimo.livro.devolver()
         emprestimo.usuario.liberarEmprestimo()        
         
-        await this.emprestimoRepository.save(emprestimo);
-        await this.livroRepository.save(emprestimo.livro);
-        await this.usuarioRepository.save(emprestimo.usuario);
+        await this.emprestimoRepository.update(emprestimo);
+        await this.livroRepository.update(emprestimo.livro);
+        await this.usuarioRepository.update(emprestimo.usuario);
         
         return emprestimo;
     }

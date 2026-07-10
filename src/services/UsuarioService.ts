@@ -17,7 +17,7 @@ export class UsuarioService {
         }
 
         const usuario = new Usuario(v4(), nome, email);
-        await this.usuarioRepository.save(usuario);
+        await this.usuarioRepository.create(usuario);
 
         return usuario;
     }
@@ -37,7 +37,7 @@ export class UsuarioService {
 
         usuario.atualizarDados(nome, email);
 
-        await this.usuarioRepository.save(usuario);
+        await this.usuarioRepository.update(usuario);
 
         return usuario;
     }

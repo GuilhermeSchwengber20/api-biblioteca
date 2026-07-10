@@ -7,12 +7,12 @@ export class Usuario {
     private _limiteEmprestimo: number;
     private _quantidadeEmprestimo: number;
 
-    constructor(id: string, nome: string, email: string,) {
+    constructor(id: string, nome: string, email: string, limiteEmprestimo: number = 5, quantidadeEmprestimo: number = 0) {
         this._id = id;
         this._nome = nome;
         this._email = email;
-        this._limiteEmprestimo = 3;
-        this._quantidadeEmprestimo = 0;
+        this._limiteEmprestimo = limiteEmprestimo;
+        this._quantidadeEmprestimo = quantidadeEmprestimo;
     }
 
     public alterarEmail(novoEmail: string): void {
