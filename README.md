@@ -24,15 +24,22 @@ Durante o desenvolvimento deste projeto foram aplicados conceitos e práticas co
 * Containerização da aplicação com Docker e Docker Compose
 
 ## 🚀 Como executar o projeto
+## 🚀 Como executar o projeto
 
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/GuilhermeSchwengber20/api-biblioteca.git
+git clone <URL_DO_REPOSITORIO>
 cd api-biblioteca
 ```
 
-### 2. Configure as variáveis de ambiente
+### 2. Instale as dependências
+
+```bash
+npm install
+```
+
+### 3. Configure as variáveis de ambiente
 
 Crie um arquivo `.env` na raiz do projeto utilizando o `.env.example` como referência.
 
@@ -47,7 +54,7 @@ DATABASE_DOCKER_URL=postgresql://user:password@postgres:5432/database
 PORT=3000
 ```
 
-### 3. Inicie a aplicação
+### 4. Inicie a aplicação
 
 Suba a API e o banco de dados PostgreSQL utilizando Docker.
 
@@ -55,17 +62,17 @@ Suba a API e o banco de dados PostgreSQL utilizando Docker.
 docker compose up --build --watch
 ```
 
-### 4. Execute as migrations
+### 5. Execute as migrations
 
-Após os containers estarem em execução, aplique as migrations do banco de dados.
+Com os containers em execução, aplique as migrations do banco de dados.
 
 ```bash
 npm run db:migrate
 ```
 
-### 5. Acesse a API
+### 6. Acesse a API
 
-A aplicação estará disponível em:
+A API estará disponível em:
 
 ```text
 http://localhost:3000
