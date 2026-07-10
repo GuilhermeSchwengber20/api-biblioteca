@@ -24,7 +24,6 @@ Durante o desenvolvimento deste projeto foram aplicados conceitos e práticas co
 * Containerização da aplicação com Docker e Docker Compose
 
 ## 🚀 Como executar o projeto
-## 🚀 Como executar o projeto
 
 ### 1. Clone o repositório
 
