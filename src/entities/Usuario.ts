@@ -27,7 +27,7 @@ export class Usuario {
     }
 
     public possuiLimiteEmprestimo() {
-        return this._quantidadeEmprestimo < this._limiteEmprestimo;
+        return this._quantidadeEmprestimo > this._limiteEmprestimo;
     }
 
     public atualizarDados(nome: string, email: string) {

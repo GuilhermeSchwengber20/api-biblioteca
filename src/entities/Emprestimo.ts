@@ -1,7 +1,7 @@
 import { Livro } from "../entities/Livro.js";
 import { Usuario } from "../entities/Usuario.js";
 
-type Status = "ativo" | "devolvido" | "atrasado";
+export type Status = "ativo" | "devolvido" | "atrasado";
 
 export class Emprestimo {
     private _id: string;
@@ -40,7 +40,6 @@ export class Emprestimo {
         }
     }
 
-
     // Getters
     get id(): string {
         return this._id;
@@ -56,5 +55,13 @@ export class Emprestimo {
 
     get livro(): Livro {
         return this._livro;
+    }
+
+    get dataEmprestimo(): Date {
+        return this._dataEmprestimo;
+    }
+
+    get dataDevolucao(): Date {
+        return this._dataDevolucao;
     }
 }
