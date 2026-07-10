@@ -11,7 +11,6 @@ export const createLivroSchema = z.object({
     body: createBodySchema,
 });
 
-
 export const updateBodySchema = z.object({
     titulo: z.string().min(3, "Livro precisamter no minimo 3 caracteres"),
     autor: z.string().min(3, "O Autor precisa ter no minimo 3 caracteres"),
