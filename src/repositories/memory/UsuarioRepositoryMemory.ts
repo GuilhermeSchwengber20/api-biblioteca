@@ -40,13 +40,12 @@ export class UsuarioRepositoryMemory implements IUsuarioRepository {
         return false;
     }
 
-    async update(id: string, entity: Usuario): Promise<Usuario | null> {
-        const index = this.usuarios.findIndex(u => u.id === id);
-        if (index !== -1) {
-            this.usuarios[index] = entity;
-            return entity;
-        }
-        return null;
+    async update(entity: Usuario): Promise<Usuario> {
+        return await entity;
+    }
+
+    async create(entity: Usuario): Promise<Usuario> {
+        return await entity;
     }
 
     async findByEmail(email: string): Promise<Usuario | null> {

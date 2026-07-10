@@ -38,4 +38,12 @@ export class EmprestimoRepositoryMemory implements IRepository<Emprestimo> {
         return emprestimos || null
     }
 
+    async create(entity: Emprestimo): Promise<Emprestimo> {
+        return entity
+    }
+
+    async update(entity: Emprestimo): Promise<Emprestimo> {
+        return entity;
+    }
+
 }

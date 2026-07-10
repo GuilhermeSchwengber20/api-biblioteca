@@ -35,6 +35,14 @@ export class LivroRepositoryMemory implements IRepository<Livro> {
         return false;
     }
 
+    async update(entity: Livro): Promise<Livro> {
+        return await entity
+    }
+
+    async create(entity: Livro): Promise<Livro> {
+        return await entity 
+    }
+
    
 
 }
