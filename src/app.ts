@@ -10,7 +10,7 @@ app.use(express.json())
 
 app.get("/", (req: Request, res: Response) => {
     console.log("It works")
-    res.send();
+    res.send('<span>Hello World</span>');
 })
 
 app.use(livroRoutes);

@@ -1,6 +1,6 @@
-import { UsuarioRepositoryMemory } from "./UsuarioRepositoryMemory.js";
-import { EmprestimoRepositoryMemory } from "./EmprestimoRepositoryMemory.js";
-import { LivroRepositoryMemory } from "./LivroRepositoryMemory.js";
+import { UsuarioRepositoryMemory } from "./memory/UsuarioRepositoryMemory.js";
+import { EmprestimoRepositoryMemory } from "./memory/EmprestimoRepositoryMemory.js";
+import { LivroRepositoryMemory } from "./memory/LivroRepositoryMemory.js";
 
 export const livroRepository = new LivroRepositoryMemory();
 export const emprestimoRepository = new EmprestimoRepositoryMemory()
