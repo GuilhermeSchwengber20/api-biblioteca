@@ -13,7 +13,7 @@ export class LivroService {
 
         const livro = new Livro(v4(), titulo, autor, ISBN, quantidadeDisponivel);
 
-        await this.livroRepository.save(livro);
+        await this.livroRepository.create(livro);
 
         return livro
     }
@@ -27,7 +27,7 @@ export class LivroService {
 
         livro.atualizarDados({autor, titulo, ISBN});
 
-        await this.livroRepository.save(livro);
+        await this.livroRepository.update(livro);
 
         return livro;
     }

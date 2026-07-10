@@ -1,0 +1,1 @@
+ALTER TABLE "livros" ADD CONSTRAINT "livros_ISBN_key" UNIQUE("ISBN");
