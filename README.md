@@ -7,7 +7,6 @@ Além das funcionalidades de gerenciamento de livros, usuários e empréstimos, 
 
 O foco deste projeto não foi apenas criar uma API funcional, mas também desenvolver uma base de código organizada, de fácil manutenção e preparada para evoluções futuras.
 
-
 ## 🧠 Conceitos aplicados
 
 Durante o desenvolvimento deste projeto foram aplicados conceitos e práticas comuns no desenvolvimento de aplicações backend modernas, com foco em código limpo, organização e manutenibilidade.
@@ -24,6 +23,53 @@ Durante o desenvolvimento deste projeto foram aplicados conceitos e práticas co
 * Migrations e acesso ao banco utilizando Drizzle ORM
 * Containerização da aplicação com Docker e Docker Compose
 
+## 🚀 Como executar o projeto
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/GuilhermeSchwengber20/api-biblioteca.git
+cd api-biblioteca
+```
+
+### 2. Configure as variáveis de ambiente
+
+Crie um arquivo `.env` na raiz do projeto utilizando o `.env.example` como referência.
+
+```env
+POSTGRES_USER=your_user
+POSTGRES_PASSWORD=your_password
+POSTGRES_DB=your_database
+
+DATABASE_URL=postgresql://user:password@localhost:5432/database
+DATABASE_DOCKER_URL=postgresql://user:password@postgres:5432/database
+
+PORT=3000
+```
+
+### 3. Inicie a aplicação
+
+Suba a API e o banco de dados PostgreSQL utilizando Docker.
+
+```bash
+docker compose up --build --watch
+```
+
+### 4. Execute as migrations
+
+Após os containers estarem em execução, aplique as migrations do banco de dados.
+
+```bash
+npm run db:migrate
+```
+
+### 5. Acesse a API
+
+A aplicação estará disponível em:
+
+```text
+http://localhost:3000
+```
 
 ## 🏗️ Arquitetura
 
@@ -68,54 +114,6 @@ Abstraem o acesso aos dados da aplicação. Dessa forma, as regras de negócio p
 
 Responsável pela persistência dos dados utilizando PostgreSQL, com acesso realizado através do Drizzle ORM e gerenciamento da estrutura do banco por meio de migrations.
 
-
-## 🚀 Como executar o projeto
-
-### 1. Clone o repositório
-
-```bash
-git clone <URL_DO_REPOSITORIO>
-cd api-biblioteca
-```
-
-### 2. Configure as variáveis de ambiente
-
-Crie um arquivo `.env` na raiz do projeto utilizando o `.env.example` como referência.
-
-```env
-POSTGRES_USER=your_user
-POSTGRES_PASSWORD=your_password
-POSTGRES_DB=your_database
-
-DATABASE_URL=postgresql://user:password@localhost:5432/database
-DATABASE_DOCKER_URL=postgresql://user:password@postgres:5432/database
-
-PORT=3000
-```
-
-### 3. Inicie a aplicação
-
-Suba a API e o banco de dados PostgreSQL utilizando Docker.
-
-```bash
-docker compose up --build --watch
-```
-
-### 4. Execute as migrations
-
-Após os containers estarem em execução, aplique as migrations do banco de dados.
-
-```bash
-npm run db:migrate
-```
-
-### 5. Acesse a API
-
-A aplicação estará disponível em:
-
-```text
-http://localhost:3000
-```
 ## 📚 Endpoints
 
 ### Livros
