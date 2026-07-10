@@ -16,13 +16,14 @@ export class UsuarioRepositoryDrizzle implements IUsuarioRepository {
         return entity;
     }
 
-
     async update(entity: Usuario): Promise<Usuario> {
         await db
         .update(usuariosTable)
         .set({
             nome: entity.nome,
-            email: entity.email
+            email: entity.email,
+            quantidadeEmprestimo: entity.quantidadeEmprestimo,
+            limiteEmprestimo: entity.limiteEmprestimo
         })
         .where(eq(usuariosTable.id, entity.id))
 
@@ -65,6 +66,6 @@ export class UsuarioRepositoryDrizzle implements IUsuarioRepository {
         const usuario = result[0];
         if(!usuario) return null
 
-        return new Usuario(usuario.id, usuario.nome, usuario.email, usuario.quantidadeEmprestimo || 0, usuario.limiteEmprestimo || 0);
+        return new Usuario(usuario.id, usuario.nome, usuario.email, usuario.limiteEmprestimo || 0, usuario.quantidadeEmprestimo || 0);
     }
 }

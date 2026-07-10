@@ -12,7 +12,3 @@ router.get("/emprestimos/:id", validate(findByIdEmprestimoSchema), controller.fi
 
 
 export default router;
-// POST   /emprestimos
-// PATCH  /emprestimos/:id/devolucao
-// GET    /emprestimos
-// GET    /emprestimos/:id

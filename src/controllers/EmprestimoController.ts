@@ -41,7 +41,7 @@ export class EmprestimoController {
 
     async findById(req: Request, res: Response) {
         const { id } = req.params;
-        const result = await this.emprestimoService.listarEmprestimosByUserId(id as string);
+        const result = await this.emprestimoService.buscarEmprestimoPorId(id as string);
 
         res.status(200).json(result);
     }

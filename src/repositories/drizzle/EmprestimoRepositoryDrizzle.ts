@@ -7,9 +7,10 @@ import { eq } from "drizzle-orm";
 import { emprestimosTable } from "../../db/schemas/emprestimo.js"
 import { IUsuarioRepository } from '../IUsuarioRepository.js';
 import { Livro } from "../../entities/Livro.js";
+import { IEmprestimoRepository } from "../IEmprestimoRepository.js";
 
 
-export class EmprestimoRepositoryDrizzle implements IRepository<Emprestimo> {
+export class EmprestimoRepositoryDrizzle implements IEmprestimoRepository {
 
     constructor(
         private readonly usuarioRepository: IUsuarioRepository,
@@ -97,6 +98,36 @@ export class EmprestimoRepositoryDrizzle implements IRepository<Emprestimo> {
                 )
             );
         }
+
+        return emprestimos;
+    }
+
+    async findAllByUserId(userId: string): Promise<Emprestimo[] | null> {
+        const rows = await db
+        .select()
+        .from(emprestimosTable)
+        .where(eq(emprestimosTable.usuarioId, userId));
+        const emprestimos = await Promise.all(
+            rows.map(async (row) => {
+                const [usuario, livro] = await Promise.all([
+                    this.usuarioRepository.findById(row.usuarioId),
+                    this.livroRepository.findById(row.livroId),
+                ]);
+
+                if (!usuario || !livro) {
+                    throw new Error("Dados inconsistentes.");
+                }
+
+                return new Emprestimo(
+                    row.id,
+                    usuario,
+                    row.dataEmprestimo,
+                    row.dataDevolucao as Date,
+                    row.status as Status,
+                    livro
+                );
+            })
+        );
 
         return emprestimos;
     }

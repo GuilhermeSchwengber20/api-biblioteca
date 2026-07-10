@@ -22,7 +22,7 @@ export class EmprestimoService {
         }
 
         if(!usuario.possuiLimiteEmprestimo()) {
-            throw new AppError(`O usuário possui ${usuario.quantidadeEmprestimo} ativos`, 400);
+            throw new AppError(`O usuário possui ${usuario.quantidadeEmprestimo} empréstimos ativos`, 400);
         }
 
         const livro = await this.livroRepository.findById(livroId);
@@ -32,7 +32,7 @@ export class EmprestimoService {
         }
 
         if(!livro.temQuantidadeDisponivel()) {
-            throw new AppError("Livro sem cópia disponível para emprestimo!", 400);
+            throw new AppError("Livro sem cópia disponível para empréstimo!", 400);
         }
 
         const emprestimo = new Emprestimo(v4(), usuario, new Date(), new Date(), "ativo", livro);
